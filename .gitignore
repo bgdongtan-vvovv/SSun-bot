@@ -1,0 +1,13 @@
+# 환경 변수 (민감 정보)
+.env
+.env.*
+
+# 임시 파일
+*.save
+__pycache__/
+*.py[cod]
+*.pyo
+
+# OS 파일
+.DS_Store
+Thumbs.db
