@@ -22,6 +22,8 @@ if ($_SESSION['auth'] && $_POST['action'] === 'post') {
         $subject = $DB->real_escape_string($row['subject']);
         $content = $DB->real_escape_string($row['content']);
         $bo_table = $DB->real_escape_string($row['bo_table']);
+        preg_match('/<img src="([^"]+)"/', $row['content'], $tm);
+        $thumb = $DB->real_escape_string($tm[1] ?? '');
         $DB->query("INSERT INTO g5_write_{$bo_table}
             (wr_num,wr_reply,wr_parent,wr_is_comment,wr_comment,wr_comment_reply,
              ca_name,wr_option,wr_subject,wr_content,wr_seo_title,
@@ -35,7 +37,7 @@ if ($_SESSION['auth'] && $_POST['action'] === 'post') {
                 '','0','0','0','','','html1','$subject','$content','',
                 '','',0,0,0,0,0,
                 'admin','','슬롯헌터스','','',NOW(),0,NOW(),'127.0.0.1',
-                '','','','','','','','','','','','','','')");
+                '','','','','','','','','','','','','','$thumb')");
         $wr_id = $DB->insert_id;
         $DB->query("UPDATE g5_write_{$bo_table} SET wr_parent=$wr_id WHERE wr_id=$wr_id");
         $DB->query("INSERT INTO g5_board_new (bo_table,wr_id,mb_id,bn_datetime) VALUES ('$bo_table',$wr_id,'admin',NOW())");

@@ -539,8 +539,8 @@ def post_scheduled():
                  wr_1,wr_2,wr_3,wr_4,wr_5,wr_6,wr_7,wr_8,wr_9,wr_10,as_tag,as_thumb)
                 VALUES(%s,'','0','0','0','','','html1',%s,%s,'','',
                        '',0,0,0,0,0,%s,'',%s,'','',NOW(),0,NOW(),'127.0.0.1',
-                       '','','','','','','','','','','','','','')""",
-                (next_num, subject, full_content, mb_id, mb_nick))
+                       '','','','','','','','','','','','','',%s)""",
+                (next_num, subject, full_content, mb_id, mb_nick, row['img_url'] or ''))
             wr_id = c2.lastrowid
             c2.execute(f"UPDATE g5_write_{bo_table} SET wr_parent=%s WHERE wr_id=%s", (wr_id, wr_id))
             if bo_table != 'free':
